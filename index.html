@@ -280,6 +280,14 @@
             opacity: 0.7;
         }
 
+        /* ══ 내가 만든 것 — 이미지 버튼 ════════════════════════ */
+        .made-img-btn {
+            cursor: zoom-in;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .made-img-btn:hover { opacity: 0.88; transform: scale(1.02); }
+        .made-img-btn:active { transform: scale(0.98); }
+
         /* ══ 모바일 400px 이하 보완 ══════════════════════════════ */
         @media (max-width: 400px) {
             /* 헤더 높이 살짝 줄이기 */
@@ -676,62 +684,97 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <!-- 사진 카드 1 -->
                 <div class="card p-5 flex flex-col fade-up">
-                    <div class="w-full aspect-video rounded-xl mb-4 flex items-center justify-center"
-                        style="background:#fde8df; border: 1.5px dashed #f5c9bb;">
-                        <div class="text-center space-y-2">
-                            <i class="fa-regular fa-image text-3xl" style="color:#e8927c;"></i>
-                            <p class="text-xs font-medium" style="color:#c97058;">사진을 여기에 넣어주세요</p>
-                        </div>
-                    </div>
-                    <p class="text-sm font-bold mb-1" style="color:#3d3530;">작품 / 프로젝트 제목</p>
-                    <p class="text-xs leading-relaxed" style="color:#6b5c54;">어떤 작업인지 한두 줄로 설명을 적어주세요. 예) 학교 행사 포스터 디자인, 영상 편집 프로젝트 등</p>
+                    <button type="button" class="made-img-btn w-full rounded-xl mb-4 overflow-hidden shrink-0 focus:outline-none"
+                        style="background:#fde8df; aspect-ratio:1/1;"
+                        data-src="images/cardnews-sports.jpg"
+                        data-caption="체육대회 우승 카드뉴스"
+                        aria-label="체육대회 우승 카드뉴스 크게 보기">
+                        <img src="images/cardnews-sports.jpg"
+                            alt="체육대회 우승 카드뉴스"
+                            style="width:100%; height:100%; object-fit:contain; display:block; background:#fde8df;">
+                    </button>
+                    <p class="text-sm font-bold mb-1" style="color:#3d3530;">체육대회 우승 카드뉴스</p>
+                    <p class="text-xs leading-relaxed" style="color:#6b5c54;">경영정보학부 학생회에서 체육대회 우승 소식을 재미있게 전하기 위해 만든 카드뉴스입니다.</p>
                 </div>
 
                 <!-- 사진 카드 2 -->
                 <div class="card p-5 flex flex-col fade-up">
-                    <div class="w-full aspect-video rounded-xl mb-4 flex items-center justify-center"
-                        style="background:#f0f7ff; border: 1.5px dashed #bfdbfe;">
-                        <div class="text-center space-y-2">
-                            <i class="fa-regular fa-image text-3xl" style="color:#6ab4e8;"></i>
-                            <p class="text-xs font-medium" style="color:#3a88c8;">사진을 여기에 넣어주세요</p>
-                        </div>
-                    </div>
-                    <p class="text-sm font-bold mb-1" style="color:#3d3530;">작품 / 프로젝트 제목</p>
-                    <p class="text-xs leading-relaxed" style="color:#6b5c54;">어떤 작업인지 한두 줄로 설명을 적어주세요. 예) 데이터 시각화 과제, 팀 발표 자료 제작 등</p>
+                    <button type="button" class="made-img-btn w-full rounded-xl mb-4 overflow-hidden shrink-0 focus:outline-none"
+                        style="background:#f0f7ff; aspect-ratio:1/1;"
+                        data-src="images/cardnews-rules.jpg"
+                        data-caption="프로젝트 실습실 규칙 안내 카드뉴스"
+                        aria-label="프로젝트 실습실 규칙 안내 카드뉴스 크게 보기">
+                        <img src="images/cardnews-rules.jpg"
+                            alt="프로젝트 실습실 규칙 안내 카드뉴스"
+                            style="width:100%; height:100%; object-fit:contain; display:block; background:#f0f7ff;">
+                    </button>
+                    <p class="text-sm font-bold mb-1" style="color:#3d3530;">프로젝트 실습실 규칙 안내 카드뉴스</p>
+                    <p class="text-xs leading-relaxed" style="color:#6b5c54;">학부 과방인 프로젝트 실습실의 이용 규칙을 학우들이 한눈에 볼 수 있게 정리해 만든 안내 카드뉴스입니다.</p>
                 </div>
 
                 <!-- 사진 카드 3 -->
                 <div class="card p-5 flex flex-col fade-up">
-                    <div class="w-full aspect-video rounded-xl mb-4 flex items-center justify-center"
-                        style="background:#f2fbf4; border: 1.5px dashed #bbf7d0;">
-                        <div class="text-center space-y-2">
-                            <i class="fa-regular fa-image text-3xl" style="color:#5baa7a;"></i>
-                            <p class="text-xs font-medium" style="color:#3a8a58;">사진을 여기에 넣어주세요</p>
-                        </div>
-                    </div>
-                    <p class="text-sm font-bold mb-1" style="color:#3d3530;">작품 / 프로젝트 제목</p>
-                    <p class="text-xs leading-relaxed" style="color:#6b5c54;">어떤 작업인지 한두 줄로 설명을 적어주세요. 예) 개인 웹페이지 제작, 사진 에세이 등</p>
+                    <button type="button" class="made-img-btn w-full rounded-xl mb-4 overflow-hidden shrink-0 focus:outline-none"
+                        style="background:#f2fbf4; aspect-ratio:1/1;"
+                        data-src="images/cardnews-activity.jpg"
+                        data-caption="대외활동 소개 카드뉴스"
+                        aria-label="대외활동 소개 카드뉴스 크게 보기">
+                        <img src="images/cardnews-activity.jpg"
+                            alt="대외활동 소개 카드뉴스"
+                            style="width:100%; height:100%; object-fit:contain; display:block; background:#f2fbf4;">
+                    </button>
+                    <p class="text-sm font-bold mb-1" style="color:#3d3530;">대외활동 소개 카드뉴스</p>
+                    <p class="text-xs leading-relaxed" style="color:#6b5c54;">수도권 ICT IS 인공지능·블록체인 교육생 모집 등 대외활동 정보를 학우들에게 알리기 위해 만든 카드뉴스입니다. <span style="color:#a09088;">(포스터 출처: 수도권 ICT IS)</span></p>
                 </div>
             </div>
 
-            <!-- 영상 링크 카드 -->
+            <!-- 릴스 카드 -->
             <div class="card p-5 fade-up">
-                <div class="flex items-center gap-3 mb-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
                     <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                         style="background:#fde8df; color:#c97058;">
-                        <i class="fa-brands fa-youtube text-lg"></i>
+                        <i class="fa-brands fa-instagram text-lg"></i>
                     </div>
-                    <div>
-                        <p class="text-sm font-bold" style="color:#3d3530;">영상 링크</p>
-                        <p class="text-xs" style="color:#6b5c54;">YouTube · 인스타그램 릴스 · 기타 영상 링크를 여기에 넣어주세요</p>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold mb-0.5" style="color:#3d3530;">학생회 홈커밍데이 홍보 릴스</p>
+                        <p class="text-xs leading-relaxed" style="color:#6b5c54;">경영정보학부 학생회 홈커밍데이 홍보를 위해 CapCut으로 편집한 영상입니다.</p>
                     </div>
-                </div>
-                <div class="rounded-xl px-4 py-3 text-sm"
-                    style="background:#fdf8f3; border: 1.5px dashed #ede5df; color:#8c7b74;">
-                    <i class="fa-solid fa-link mr-2" style="color:#e8927c;"></i>영상 URL을 여기에 입력 (예: https://youtu.be/...)
+                    <a href="https://www.instagram.com/reel/DfGwgB3Td-9/"
+                        target="_blank" rel="noopener noreferrer"
+                        class="btn-primary shrink-0 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold">
+                        <i class="fa-brands fa-instagram text-sm"></i>
+                        <span>릴스 보러 가기</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
                 </div>
             </div>
         </section>
+
+        <!-- 라이트박스 오버레이 -->
+        <div id="made-lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기"
+            style="display:none; position:fixed; inset:0; z-index:9000;
+                   background:rgba(30,20,16,0.88); backdrop-filter:blur(6px);
+                   -webkit-backdrop-filter:blur(6px);
+                   align-items:center; justify-content:center; padding:1rem;">
+            <button id="made-lb-close" type="button"
+                aria-label="닫기"
+                style="position:absolute; top:1rem; right:1rem;
+                       width:2.5rem; height:2.5rem; border-radius:50%;
+                       background:rgba(255,255,255,0.15); border:none;
+                       color:#fff; font-size:1.2rem; cursor:pointer;
+                       display:flex; align-items:center; justify-content:center;
+                       transition:background 0.2s;">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div style="max-width:min(90vw,560px); width:100%; display:flex; flex-direction:column; align-items:center; gap:0.75rem;">
+                <img id="made-lb-img" src="" alt=""
+                    style="width:100%; border-radius:1rem;
+                           object-fit:contain; max-height:80vh;
+                           box-shadow:0 8px 40px rgba(0,0,0,0.5);">
+                <p id="made-lb-caption"
+                    style="color:rgba(255,255,255,0.85); font-size:0.85rem; font-weight:500; text-align:center;"></p>
+            </div>
+        </div>
 
         <!-- 6. 방명록 -->
         <section id="guestbook" class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto scroll-mt-20">
@@ -1109,6 +1152,41 @@
             sectionIds.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) obs.observe(el);
+            });
+        })();
+
+        // ══ 내가 만든 것 — 라이트박스 ════════════════════════════
+        (function() {
+            const lb      = document.getElementById('made-lightbox');
+            const lbImg   = document.getElementById('made-lb-img');
+            const lbCap   = document.getElementById('made-lb-caption');
+            const lbClose = document.getElementById('made-lb-close');
+            if (!lb || !lbImg || !lbCap || !lbClose) return;
+
+            function openLb(src, caption) {
+                lbImg.src = src;
+                lbImg.alt = caption;
+                lbCap.textContent = caption;
+                lb.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                lbClose.focus();
+            }
+            function closeLb() {
+                lb.style.display = 'none';
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.made-img-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    openLb(btn.dataset.src, btn.dataset.caption);
+                });
+            });
+
+            lbClose.addEventListener('click', closeLb);
+            lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && lb.style.display === 'flex') closeLb();
             });
         })();
 
