@@ -33,6 +33,7 @@
         body.bg-interests { background-color: #fff0f5; }
         body.bg-now       { background-color: #f2fbf4; }
         body.bg-plans     { background-color: #f0f7ff; }
+        body.bg-made      { background-color: #fdf4f0; }
         body.bg-guestbook { background-color: #f5f0ff; }
         body.bg-contact   { background-color: #fffbf0; }
 
@@ -131,7 +132,7 @@
             color: #3d3530; border-radius: 0.75rem; outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
-        .guestbook-input::placeholder { color: #b8a89f; }
+        .guestbook-input::placeholder { color: #8c7b74; }
         .guestbook-input:focus { border-color: #e8927c; box-shadow: 0 0 0 3px rgba(232,146,124,0.12); }
         .guestbook-entry { background: #fff; border: 1px solid #ede5df; border-radius: 0.75rem; transition: border-color 0.2s; }
         .guestbook-entry:hover { border-color: #f5c9bb; }
@@ -279,6 +280,48 @@
             opacity: 0.7;
         }
 
+        /* ══ 모바일 400px 이하 보완 ══════════════════════════════ */
+        @media (max-width: 400px) {
+            /* 헤더 높이 살짝 줄이기 */
+            .site-header .max-w-5xl { padding-left: 0.75rem; padding-right: 0.75rem; }
+
+            /* 카드 패딩 축소 */
+            .card { border-radius: 1rem; }
+            .card.p-6, .card.p-8 { padding: 1rem !important; }
+
+            /* 관심 분야 카드 */
+            .interest-card { padding: 1rem !important; }
+            /* 호버 틸트 비활성화 (손가락으로 탭 시 어색함 방지) */
+            .interest-card-biz:hover,
+            .interest-card-data:hover,
+            .interest-card-tech:hover { transform: none; }
+
+            /* 플랜 카드 */
+            .plan-card { padding: 1rem !important; }
+            .plan-card:hover { transform: none; }
+
+            /* Hero 버튼 */
+            .btn-primary.px-8 { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+
+            /* 그리드 강제 1열 */
+            .grid { grid-template-columns: 1fr !important; }
+
+            /* 섹션 패딩 축소 */
+            section { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+
+            /* 모바일 메뉴 패딩 */
+            #mobile-menu { padding-left: 0.75rem; padding-right: 0.75rem; }
+
+            /* 타임라인 여백 */
+            .timeline-item { padding-left: 2rem; }
+
+            /* Hero h1 폰트 크기 */
+            h1.text-3xl { font-size: 1.5rem !important; line-height: 1.3 !important; }
+
+            /* 연락 버튼 텍스트 줄바꿈 방지 */
+            #contact .btn-primary { font-size: 0.85rem !important; padding: 0.75rem 1rem !important; }
+        }
+
         /* ══ prefers-reduced-motion ══════════════════════════════ */
         @media (prefers-reduced-motion: reduce) {
             .hero-enter  { animation: none; opacity: 1; transform: none; }
@@ -310,6 +353,7 @@
                     <a href="#interests" class="nav-link" data-section="interests">관심 분야</a>
                     <a href="#now"       class="nav-link" data-section="now">지금 배우는 것</a>
                     <a href="#plans"     class="nav-link" data-section="plans">앞으로 해 볼 것</a>
+                    <a href="#made"      class="nav-link" data-section="made">내가 만든 것</a>
                     <a href="#guestbook" class="nav-link" data-section="guestbook">방명록</a>
                     <a href="#contact"   class="btn-primary px-4 py-1.5 text-xs font-semibold">연락</a>
                 </nav>
@@ -328,6 +372,7 @@
             <a href="#interests" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-orange-50 transition-colors" style="color:#5c4a42;">관심 분야</a>
             <a href="#now"       class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-orange-50 transition-colors" style="color:#5c4a42;">지금 배우는 것</a>
             <a href="#plans"     class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-orange-50 transition-colors" style="color:#5c4a42;">앞으로 해 볼 것</a>
+            <a href="#made"      class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-orange-50 transition-colors" style="color:#5c4a42;">내가 만든 것</a>
             <a href="#guestbook" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-orange-50 transition-colors" style="color:#5c4a42;">방명록</a>
             <a href="#contact"   class="mobile-nav-link block px-3 py-2 rounded-md font-semibold" style="color:#c97058;">연락</a>
         </div>
@@ -391,7 +436,6 @@
                         </p>
                     </div>
                 </div>
-                <p class="text-xs mt-4 pt-4" style="color:#c8b8b0; border-top: 1px solid #ede5df;">MBTI · ENFJ</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
@@ -440,7 +484,31 @@
                         <p class="text-base sm:text-lg font-semibold" style="color:#3d3530;">국민대학교 경영정보학부 입학</p>
                     </div>
 
-                    <!-- 항목 2 (지금) -->
+                    <!-- 항목 2 -->
+                    <div class="timeline-item fade-up pb-8">
+                        <span class="timeline-dot"></span>
+                        <p class="text-xs font-semibold mb-1" style="color:#c97058;">2026</p>
+                        <p class="text-base sm:text-lg font-semibold" style="color:#3d3530;">홈페이지 첫 공개</p>
+                        <p class="text-sm mt-1" style="color:#6b5c54;">자기소개 페이지를 직접 만들어 GitHub Pages에 배포</p>
+                    </div>
+
+                    <!-- 항목 3 -->
+                    <div class="timeline-item fade-up pb-8">
+                        <span class="timeline-dot"></span>
+                        <p class="text-xs font-semibold mb-1" style="color:#c97058;">2026</p>
+                        <p class="text-base sm:text-lg font-semibold" style="color:#3d3530;">방명록 기능 연결</p>
+                        <p class="text-sm mt-1" style="color:#6b5c54;">Supabase를 연동해 방명록·응원 기능 구현</p>
+                    </div>
+
+                    <!-- 항목 4 -->
+                    <div class="timeline-item fade-up pb-8">
+                        <span class="timeline-dot"></span>
+                        <p class="text-xs font-semibold mb-1" style="color:#c97058;">2026</p>
+                        <p class="text-base sm:text-lg font-semibold" style="color:#3d3530;">피드백 반영 개선</p>
+                        <p class="text-sm mt-1" style="color:#6b5c54;">지인들의 사용 경험을 토대로 UI·문구·접근성 개선</p>
+                    </div>
+
+                    <!-- 항목 5 (지금) -->
                     <div class="timeline-item fade-up">
                         <span class="timeline-dot-current"></span>
                         <p class="text-xs font-semibold mb-1" style="color:#e8927c;">지금</p>
@@ -468,7 +536,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-3" style="color:#3d3530;">비즈니스</h3>
                     <p class="text-sm sm:text-base font-semibold mb-2 accent-biz">문제 정의 · 사용자 경험(UX) · 디지털 마케팅</p>
-                    <p class="text-sm sm:text-base leading-relaxed" style="color:#8c7b74;">사용자가 서비스를 처음 마주하고 머무르는 전 과정을 설계하며, 사람들의 마음을 움직이는 콘텐츠와 기획에 관심이 많습니다.</p>
+                    <p class="text-sm sm:text-base leading-relaxed" style="color:#6b5c54;">사용자가 서비스를 처음 마주하고 머무르는 전 과정을 설계하며, 사람들의 마음을 움직이는 콘텐츠와 기획에 관심이 많습니다.</p>
                 </div>
 
                 <!-- 데이터 -->
@@ -478,7 +546,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-3" style="color:#3d3530;">데이터</h3>
                     <p class="text-sm sm:text-base font-semibold mb-2 accent-data">데이터 시각화 · 인사이트 도출</p>
-                    <p class="text-sm sm:text-base leading-relaxed" style="color:#8c7b74;">
+                    <p class="text-sm sm:text-base leading-relaxed" style="color:#6b5c54;">
                         흩어져 있는 raw 데이터를 직관적인 차트나 지표로 정리해, 누구나 쉽게 이해하고 의사결정에 활용할 수 있게 만드는 과정을 탐구합니다.
                     </p>
                 </div>
@@ -490,7 +558,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-3" style="color:#3d3530;">기술</h3>
                     <p class="text-sm sm:text-base font-semibold mb-2 accent-tech">웹 프론트엔드 기초 · AI 활용</p>
-                    <p class="text-sm sm:text-base leading-relaxed" style="color:#8c7b74;">
+                    <p class="text-sm sm:text-base leading-relaxed" style="color:#6b5c54;">
                         머릿속 아이디어를 직접 화면에 구현하기 위해 웹의 동작 원리를 익히고, 생성형 AI 도구를 학습과 제작에 활용해 보고 있습니다.
                     </p>
                 </div>
@@ -546,8 +614,8 @@
 
             <div class="card p-6 sm:p-8 fade-up">
                 <div class="mb-6 inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-full"
-                    style="background:#fdf0e8; color:#a07060; border: 1px solid #f0d0c0;">
-                    <i class="fa-regular fa-clock mr-1.5"></i> 앞으로 채워갈 로드맵입니다.
+                    style="background:#fdf0e8; color:#7a5848; border: 1px solid #f0d0c0;">
+                    <i class="fa-regular fa-clock mr-1.5"></i> 다음 목표
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -596,7 +664,76 @@
             </div>
         </section>
 
-        <!-- 5. 방명록 -->
+        <!-- 5. 내가 만든 것 -->
+        <section id="made" class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto scroll-mt-20">
+            <div class="flex items-center space-x-3 mb-8 fade-up">
+                <div class="p-2.5 section-icon rounded-xl">
+                    <i class="fa-solid fa-camera text-xl"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold section-title">내가 만든 것</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <!-- 사진 카드 1 -->
+                <div class="card p-5 flex flex-col fade-up">
+                    <div class="w-full aspect-video rounded-xl mb-4 flex items-center justify-center"
+                        style="background:#fde8df; border: 1.5px dashed #f5c9bb;">
+                        <div class="text-center space-y-2">
+                            <i class="fa-regular fa-image text-3xl" style="color:#e8927c;"></i>
+                            <p class="text-xs font-medium" style="color:#c97058;">사진을 여기에 넣어주세요</p>
+                        </div>
+                    </div>
+                    <p class="text-sm font-bold mb-1" style="color:#3d3530;">작품 / 프로젝트 제목</p>
+                    <p class="text-xs leading-relaxed" style="color:#6b5c54;">어떤 작업인지 한두 줄로 설명을 적어주세요. 예) 학교 행사 포스터 디자인, 영상 편집 프로젝트 등</p>
+                </div>
+
+                <!-- 사진 카드 2 -->
+                <div class="card p-5 flex flex-col fade-up">
+                    <div class="w-full aspect-video rounded-xl mb-4 flex items-center justify-center"
+                        style="background:#f0f7ff; border: 1.5px dashed #bfdbfe;">
+                        <div class="text-center space-y-2">
+                            <i class="fa-regular fa-image text-3xl" style="color:#6ab4e8;"></i>
+                            <p class="text-xs font-medium" style="color:#3a88c8;">사진을 여기에 넣어주세요</p>
+                        </div>
+                    </div>
+                    <p class="text-sm font-bold mb-1" style="color:#3d3530;">작품 / 프로젝트 제목</p>
+                    <p class="text-xs leading-relaxed" style="color:#6b5c54;">어떤 작업인지 한두 줄로 설명을 적어주세요. 예) 데이터 시각화 과제, 팀 발표 자료 제작 등</p>
+                </div>
+
+                <!-- 사진 카드 3 -->
+                <div class="card p-5 flex flex-col fade-up">
+                    <div class="w-full aspect-video rounded-xl mb-4 flex items-center justify-center"
+                        style="background:#f2fbf4; border: 1.5px dashed #bbf7d0;">
+                        <div class="text-center space-y-2">
+                            <i class="fa-regular fa-image text-3xl" style="color:#5baa7a;"></i>
+                            <p class="text-xs font-medium" style="color:#3a8a58;">사진을 여기에 넣어주세요</p>
+                        </div>
+                    </div>
+                    <p class="text-sm font-bold mb-1" style="color:#3d3530;">작품 / 프로젝트 제목</p>
+                    <p class="text-xs leading-relaxed" style="color:#6b5c54;">어떤 작업인지 한두 줄로 설명을 적어주세요. 예) 개인 웹페이지 제작, 사진 에세이 등</p>
+                </div>
+            </div>
+
+            <!-- 영상 링크 카드 -->
+            <div class="card p-5 fade-up">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                        style="background:#fde8df; color:#c97058;">
+                        <i class="fa-brands fa-youtube text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold" style="color:#3d3530;">영상 링크</p>
+                        <p class="text-xs" style="color:#6b5c54;">YouTube · 인스타그램 릴스 · 기타 영상 링크를 여기에 넣어주세요</p>
+                    </div>
+                </div>
+                <div class="rounded-xl px-4 py-3 text-sm"
+                    style="background:#fdf8f3; border: 1.5px dashed #ede5df; color:#8c7b74;">
+                    <i class="fa-solid fa-link mr-2" style="color:#e8927c;"></i>영상 URL을 여기에 입력 (예: https://youtu.be/...)
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 방명록 -->
         <section id="guestbook" class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto scroll-mt-20">
             <div class="flex items-center space-x-3 mb-8 fade-up">
                 <div class="p-2.5 section-icon rounded-xl">
@@ -608,7 +745,7 @@
             <!-- 작성 폼 -->
             <div class="card p-6 sm:p-8 mb-6 fade-up">
                 <h3 class="text-base font-semibold mb-2" style="color:#5c4a42;">메시지 남기기</h3>
-                <p class="text-sm mb-4" style="color:#a09088;">페이지에서 인상 깊었던 부분이나, 추천해 주고 싶은 MIS 공부 팁이 있다면 편하게 남겨주세요!</p>
+                <p class="text-sm mb-4" style="color:#7a6a62;">페이지에서 인상 깊었던 부분이나, 추천해 주고 싶은 MIS 공부 팁이 있다면 편하게 남겨주세요!</p>
                 <div class="space-y-3">
                     <input
                         id="gb-name"
@@ -626,7 +763,7 @@
                         class="guestbook-input w-full px-4 py-3 text-sm sm:text-base resize-none"
                     ></textarea>
                     <div class="flex items-center justify-between gap-4 pt-1">
-                        <p id="gb-status" class="gb-status-msg" style="color:#a09088;"></p>
+                        <p id="gb-status" class="gb-status-msg" style="color:#7a6a62;"></p>
                         <button
                             id="gb-submit"
                             type="button"
@@ -641,8 +778,8 @@
 
             <!-- 목록 -->
             <div id="gb-list" class="space-y-3">
-                <p id="gb-empty" class="text-center py-10 hidden" style="color:#a09088;">아직 방명록이 없습니다. 첫 번째로 메시지를 남겨 보세요!</p>
-                <div id="gb-loading" class="text-center py-10 text-sm" style="color:#a09088;">
+                <p id="gb-empty" class="text-center py-10 hidden" style="color:#7a6a62;">아직 방명록이 없습니다. 첫 번째로 메시지를 남겨 보세요!</p>
+                <div id="gb-loading" class="text-center py-10 text-sm" style="color:#7a6a62;">
                     <i class="fa-solid fa-circle-notch fa-spin mr-2 text-accent"></i>불러오는 중...
                 </div>
             </div>
@@ -657,7 +794,7 @@
                         <i class="fa-regular fa-paper-plane"></i>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-bold" style="color:#3d3530;">연락하기</h2>
-                    <p class="text-base sm:text-lg leading-relaxed" style="color:#8c7b74;">
+                    <p class="text-base sm:text-lg leading-relaxed" style="color:#6b5c54;">
                         수업 팀플 제안, 웹/기획 스터디, 혹은 가벼운 챗까지 언제든 환영합니다. 아래 메일로 편하게 연락해 주세요!
                     </p>
                     <div class="pt-2">
@@ -676,7 +813,7 @@
     <footer class="py-12 px-4 sm:px-6 lg:px-8 mt-12" style="position:relative; z-index:2;">
         <div class="max-w-5xl mx-auto flex flex-col items-center space-y-6 text-center">
             <p class="font-medium italic text-sm sm:text-base px-6 py-3 rounded-full"
-                style="color:#a09088; background:#ffffff; border: 1px solid #ede5df;">
+                style="color:#7a6a62; background:#ffffff; border: 1px solid #ede5df;">
                 "작은 결과를 사용해 보고, 다음에 바꿀 한 가지를 고릅니다."
             </p>
             <a href="#top" class="inline-flex items-center space-x-2 text-sm transition-colors py-2 px-4 rounded-lg hover:bg-white"
@@ -753,7 +890,7 @@
             const msgEl    = document.getElementById('gb-message');
             const submitEl = document.getElementById('gb-submit');
             const statusEl = document.getElementById('gb-status');
-            function setStatus(text, color = '#a09088') {
+            function setStatus(text, color = '#7a6a62') {
                 statusEl.textContent = text;
                 statusEl.style.color = color;
             }
@@ -912,6 +1049,7 @@
                 { id: 'interests', cls: 'bg-interests' },
                 { id: 'now',       cls: 'bg-now' },
                 { id: 'plans',     cls: 'bg-plans' },
+                { id: 'made',      cls: 'bg-made' },
                 { id: 'guestbook', cls: 'bg-guestbook' },
                 { id: 'contact',   cls: 'bg-contact' },
             ];
